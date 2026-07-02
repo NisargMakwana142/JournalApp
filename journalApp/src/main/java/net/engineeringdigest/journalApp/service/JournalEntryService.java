@@ -20,7 +20,7 @@ public class JournalEntryService {
     @Autowired
     private UserService userService;
 
-    @Transactional
+
     public void saveEntry(JournalEntry journalEntry, String userName){
         try {
             User user = userService.findByUserName(userName);
@@ -29,6 +29,7 @@ public class JournalEntryService {
             userService.saveEntry(user);
         } catch (Exception e) {
             System.out.print(e);
+            throw new RuntimeException("An error occured", e);
         }
 
     }
